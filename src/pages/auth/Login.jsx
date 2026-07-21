@@ -90,8 +90,8 @@ export default function Login() {
         password: values.password,
       })
 
-      // Handle OTP-required response
-      if (res?.success === false && res?.data?.requireOTP) {
+      // Handle OTP-required response (a distinct outcome, not a failure)
+      if (res?.data?.requireOTP) {
         setOtpEmail(res.data.email || values.email)
         setOtpRequired(true)
         setOtpCountdown(60)
