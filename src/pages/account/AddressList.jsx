@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { MapPin, Plus, Pencil } from 'lucide-react'
 import { getAddressList } from '@/api/address'
-import { useUserStore } from '@/stores/userStore'
 import Badge from '@/components/ui/Badge'
 import Button from '@/components/ui/Button'
 import Skeleton from '@/components/ui/Skeleton'
@@ -12,7 +11,6 @@ import AccountSidebar from '@/components/layout/AccountSidebar'
 
 export default function AddressList() {
   const navigate = useNavigate()
-  const setContactId = useUserStore((s) => s.setContactId)
   const [list, setList] = useState([])
   const [loading, setLoading] = useState(true)
   const [limit, setLimit] = useState(20)
@@ -30,11 +28,9 @@ export default function AddressList() {
   }, [limit])
 
   const handleEdit = (id) => {
-    setContactId(id)
-    navigate('/account/addresses/edit')
+    navigate(`/account/addresses/edit?id=${id}`)
   }
   const handleNew = () => {
-    setContactId(null)
     navigate('/account/addresses/edit')
   }
 

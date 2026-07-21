@@ -130,48 +130,58 @@ export default function Favorites() {
             />
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-              {items.map((item, i) => (
-                <motion.div
-                  key={item.pid ?? item.id ?? i}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.03 }}
-                  className="relative"
-                >
-                  {editing && (
-                    <Checkbox
-                      checked={selectedIds.has(item.pid ?? item.id)}
-                      onChange={() => toggle(item.pid ?? item.id)}
-                      className="absolute top-3 left-3 z-10 bg-white/90 backdrop-blur rounded-md p-1"
-                    />
-                  )}
-                  <Link
-                    to={`/product/${item.pid ?? item.id}`}
-                    onClick={(e) => editing && e.preventDefault()}
-                    className="block rounded-3xl bg-white border border-ink-100 overflow-hidden shadow-soft hover:shadow-luxe hover:-translate-y-0.5 transition"
+              {items.map((item, i) => {
+                // The API nests product details under `product` and returns the
+                // product id as `productId`/`product_id` (the top-level `id` is
+                // the favorite record's id, not the product's).
+                const pid = item.productId ?? item.product_id ?? item.pid ?? item.id
+                const prod = item.product ?? item
+                const name = prod.storeName ?? prod.store_name ?? item.storeName
+                const image = prod.image ?? item.image
+                const price = prod.price ?? item.price
+                return (
+                  <motion.div
+                    key={pid ?? i}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.03 }}
+                    className="relative"
                   >
-                    <div className="aspect-square bg-ink-50">
-                      <img
-                        src={imageUrl(item.image)}
-                        alt={item.storeName}
-                        className="h-full w-full object-cover"
-                        loading="lazy"
-                        onError={(e) => (e.currentTarget.style.display = 'none')}
+                    {editing && (
+                      <Checkbox
+                        checked={selectedIds.has(pid)}
+                        onChange={() => toggle(pid)}
+                        className="absolute top-3 left-3 z-10 bg-white/90 backdrop-blur rounded-md p-1"
                       />
-                    </div>
-                    <div className="p-4 space-y-1.5">
-                      <h3 className="text-sm font-medium text-ink-900 line-clamp-2 min-h-[2.5rem]">
-                        {item.storeName}
-                      </h3>
-                      <div className="flex items-baseline gap-2">
-                        <span className="text-base font-bold text-rose-500">
-                          {prettyPrice(item.price)}
-                        </span>
+                    )}
+                    <Link
+                      to={`/product/${pid}`}
+                      onClick={(e) => editing && e.preventDefault()}
+                      className="block rounded-3xl bg-white border border-ink-100 overflow-hidden shadow-soft hover:shadow-luxe hover:-translate-y-0.5 transition"
+                    >
+                      <div className="aspect-square bg-ink-50">
+                        <img
+                          src={imageUrl(image)}
+                          alt={name}
+                          className="h-full w-full object-cover"
+                          loading="lazy"
+                          onError={(e) => (e.currentTarget.style.display = 'none')}
+                        />
                       </div>
-                    </div>
-                  </Link>
-                </motion.div>
-              ))}
+                      <div className="p-4 space-y-1.5">
+                        <h3 className="text-sm font-medium text-ink-900 line-clamp-2 min-h-[2.5rem]">
+                          {name}
+                        </h3>
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-base font-bold text-rose-500">
+                            {prettyPrice(price)}
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  </motion.div>
+                )
+              })}
             </div>
           )}
 
@@ -194,7 +204,13 @@ export default function Favorites() {
                 onChange={() =>
                   allChecked
                     ? setSelectedIds(new Set())
-                    : setSelectedIds(new Set(items.map((i) => i.pid ?? i.id)))
+                    : setSelectedIds(
+                        new Set(
+                          items.map(
+                            (it) => it.productId ?? it.product_id ?? it.pid ?? it.id,
+                          ),
+                        ),
+                      )
                 }
                 label={`Select all (${items.length})`}
               />

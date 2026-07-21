@@ -10,7 +10,6 @@ import {
   ChevronDown,
   LogOut,
   Heart,
-  Wallet,
   MapPin,
   KeyRound,
   Package,
@@ -219,9 +218,6 @@ export default function Header() {
                       <DropdownItem to="/account/favorites" icon={<Heart className="h-4 w-4" />}>
                         Favorites
                       </DropdownItem>
-                      <DropdownItem to="/account/wallet" icon={<Wallet className="h-4 w-4" />}>
-                        Wallet
-                      </DropdownItem>
                       <DropdownItem to="/account/addresses" icon={<MapPin className="h-4 w-4" />}>
                         Addresses
                       </DropdownItem>
@@ -329,9 +325,6 @@ export default function Header() {
                     </NavLink>
                     <NavLink to="/account/favorites" className="block px-5 py-3 text-sm text-ink-800 hover:bg-ink-50">
                       Favorites
-                    </NavLink>
-                    <NavLink to="/account/wallet" className="block px-5 py-3 text-sm text-ink-800 hover:bg-ink-50">
-                      Wallet
                     </NavLink>
                     <button
                       onClick={handleLogout}

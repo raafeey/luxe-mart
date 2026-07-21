@@ -12,7 +12,6 @@ import Cart from '@/pages/Cart'
 import Login from '@/pages/auth/Login'
 import Register from '@/pages/auth/Register'
 import AccountIndex from '@/pages/account/Index'
-import Wallet from '@/pages/account/Wallet'
 import Favorites from '@/pages/account/Favorites'
 import AddressList from '@/pages/account/AddressList'
 import AddressForm from '@/pages/account/AddressForm'
@@ -46,7 +45,6 @@ const router = createBrowserRouter([
       { path: '/login', element: <Login />, handle: { fullBleed: true } },
       { path: '/register', element: <Register />, handle: { fullBleed: true } },
       { path: '/account', element: guard(<AccountIndex />) },
-      { path: '/account/wallet', element: guard(<Wallet />) },
       { path: '/account/favorites', element: guard(<Favorites />) },
       { path: '/account/footprints', element: guard(<Favorites />) },
       { path: '/account/addresses', element: guard(<AddressList />) },

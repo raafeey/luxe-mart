@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { motion } from 'framer-motion'
 import { toast } from 'sonner'
@@ -12,15 +12,18 @@ import {
   deleteAddress,
   getAddressDetail,
 } from '@/api/address'
-import { useUserStore } from '@/stores/userStore'
 
 export default function AddressForm() {
   const navigate = useNavigate()
-  const { contactId, setContactId } = useUserStore()
+  // The address being edited is passed via ?id= in the URL. Reading it from the
+  // URL (rather than a global store) keeps it stable across React StrictMode's
+  // double-mount, which previously wiped the id and blanked the form.
+  const [searchParams] = useSearchParams()
+  const editId = searchParams.get('id')
   const [isDefault, setIsDefault] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [deleting, setDeleting] = useState(false)
-  const editMode = Boolean(contactId)
+  const editMode = Boolean(editId)
 
   const {
     register,
@@ -30,12 +33,8 @@ export default function AddressForm() {
   } = useForm()
 
   useEffect(() => {
-    return () => setContactId(null)
-  }, [setContactId])
-
-  useEffect(() => {
-    if (!contactId) return
-    getAddressDetail(contactId)
+    if (!editId) return
+    getAddressDetail(editId)
       .then((res) => {
         const d = res?.data ?? {}
         reset({
@@ -47,10 +46,10 @@ export default function AddressForm() {
           detail: d.detail,
           postCode: d.post_code || d.postCode,
         })
-        setIsDefault(d.isDefault === 1)
+        setIsDefault(d.is_default === 1 || d.isDefault === 1)
       })
       .catch(() => {})
-  }, [contactId, reset])
+  }, [editId, reset])
 
   const onSubmit = async (values) => {
     if (!values.realName || !values.phone || !values.detail) {
@@ -64,7 +63,7 @@ export default function AddressForm() {
     setSubmitting(true)
     try {
       await editAddress({
-        id: contactId ?? null,
+        id: editId ?? null,
         real_name: values.realName,
         phone: values.phone,
         province: values.province || '',
@@ -84,10 +83,10 @@ export default function AddressForm() {
   }
 
   const onDelete = async () => {
-    if (!contactId) return
+    if (!editId) return
     setDeleting(true)
     try {
-      await deleteAddress({ id: contactId })
+      await deleteAddress({ id: editId })
       toast.success('Address removed')
       navigate('/account/addresses')
     } catch (e) {

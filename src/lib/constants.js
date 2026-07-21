@@ -1,5 +1,5 @@
+// COD-only store: orders begin at "Awaiting shipment" — there is no unpaid state.
 export const ORDER_STATUS = [
-  { type: 0, label: 'Unpaid', english: 'Unpaid' },
   { type: 1, label: 'Awaiting shipment', english: 'Awaiting shipment' },
   { type: 2, label: 'In transit', english: 'In transit' },
   { type: 3, label: 'Delivered', english: 'Delivered' },

@@ -2,13 +2,11 @@ import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
-  Wallet,
   MapPin,
   Heart,
   Footprints,
   KeyRound,
   LogOut,
-  ShoppingBag,
   Truck,
   PackageCheck,
   Star,
@@ -20,19 +18,16 @@ import Button from '@/components/ui/Button'
 import AccountSidebar from '@/components/layout/AccountSidebar'
 import { useUserStore } from '@/stores/userStore'
 import { getUserInfo, logout } from '@/api/auth'
-import { prettyPrice } from '@/lib/format'
 
 const ORDER_TILES = [
-  { type: 0, label: 'Unpaid', Icon: ShoppingBag, color: 'bg-amber-50 text-amber-600' },
   { type: 1, label: 'To ship', Icon: Truck, color: 'bg-sky-50 text-sky-600' },
   { type: 2, label: 'In transit', Icon: PackageCheck, color: 'bg-violet-50 text-violet-600' },
-  { type: 3, label: 'To review', Icon: Star, color: 'bg-rose-50 text-rose-600' },
+  { type: 3, label: 'Delivered', Icon: Star, color: 'bg-rose-50 text-rose-600' },
   { type: 4, label: 'Completed', Icon: CheckCircle, color: 'bg-emerald-50 text-emerald-600' },
 ]
 
 const QUICK = [
   { to: '/account/addresses', label: 'Address book', Icon: MapPin, color: 'from-emerald-400 to-teal-500' },
-  { to: '/account/wallet', label: 'My wallet', Icon: Wallet, color: 'from-amber-400 to-orange-500' },
   { to: '/account/favorites', label: 'Favorites', Icon: Heart, color: 'from-rose-400 to-pink-500' },
   { to: '/account/footprints', label: 'Recently viewed', Icon: Footprints, color: 'from-violet-400 to-purple-500' },
   { to: '/account/change-password', label: 'Security', Icon: KeyRound, color: 'from-sky-400 to-indigo-500' },
@@ -93,8 +88,7 @@ export default function AccountIndex() {
                   </p>
                 </div>
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 min-w-[280px]">
-                <Stat label="Balance" value={prettyPrice(user?.nowMoney || 0)} />
+              <div className="grid grid-cols-3 gap-3 md:gap-4 min-w-[240px]">
                 <Stat label="Coupons" value={user?.couponCount ?? 0} />
                 <Stat label="Orders" value={user?.payCount ?? 0} />
                 <Stat label="Points" value={user?.integral ?? 0} />
@@ -113,7 +107,7 @@ export default function AccountIndex() {
                 View all <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
-            <div className="grid grid-cols-5 divide-x divide-ink-100">
+            <div className="grid grid-cols-4 divide-x divide-ink-100">
               {ORDER_TILES.map(({ type, label, Icon, color }) => (
                 <Link
                   key={type}

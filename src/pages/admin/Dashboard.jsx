@@ -76,7 +76,6 @@ export default function AdminDashboard() {
         <div className="bg-white rounded-3xl p-6 shadow-sm border border-ink-100">
           <h2 className="text-lg font-bold text-ink-900 mb-4">Order Status</h2>
           <div className="space-y-3">
-            <StatusRow icon={<Clock className="h-4 w-4" />} label="Pending" count={stats?.pendingOrders ?? 0} color="text-amber-600 bg-amber-50" />
             <StatusRow icon={<TrendingUp className="h-4 w-4" />} label="Processing" count={stats?.processingOrders ?? 0} color="text-sky-600 bg-sky-50" />
             <StatusRow icon={<Truck className="h-4 w-4" />} label="Shipped" count={stats?.shippedOrders ?? 0} color="text-violet-600 bg-violet-50" />
             <StatusRow icon={<CheckCircle className="h-4 w-4" />} label="Completed" count={stats?.completedOrders ?? 0} color="text-emerald-600 bg-emerald-50" />
@@ -151,7 +150,7 @@ function StatusRow({ icon, label, count, color }) {
 
 function StatusBadge({ status }) {
   const map = {
-    0: { label: 'Unpaid', cls: 'bg-amber-100 text-amber-700' },
+    0: { label: 'Pending', cls: 'bg-amber-100 text-amber-700' },
     1: { label: 'Processing', cls: 'bg-sky-100 text-sky-700' },
     2: { label: 'Shipped', cls: 'bg-violet-100 text-violet-700' },
     3: { label: 'Completed', cls: 'bg-emerald-100 text-emerald-700' },

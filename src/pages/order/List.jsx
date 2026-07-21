@@ -19,7 +19,7 @@ import { cn } from '@/lib/cn'
 export default function OrderList() {
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
-  const initialType = Number(params.get('type') || 0)
+  const initialType = Number(params.get('type') || 1)
   const [type, setType] = useState(initialType)
   const [orders, setOrders] = useState([])
   const [loading, setLoading] = useState(true)
@@ -154,7 +154,7 @@ export default function OrderList() {
                   </div>
                 </div>
                 <span className="text-xs font-semibold text-brand-600 px-3 py-1 rounded-full bg-brand-50">
-                  {order.statusDto?.title || ORDER_STATUS[type].label}
+                  {order.statusDto?.title || 'Order'}
                 </span>
               </div>
               <div className="divide-y divide-ink-100">
@@ -202,7 +202,7 @@ export default function OrderList() {
                 >
                   View details
                 </Button>
-                {order.statusDto?.type === 0 && (
+                {order.statusDto?.type === 1 && (
                   <>
                     <Button
                       variant="outline"
@@ -211,24 +211,21 @@ export default function OrderList() {
                     >
                       Cancel
                     </Button>
-                    <Button size="sm">Pay now</Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => toast('Reminder sent to seller')}
+                    >
+                      Remind seller
+                    </Button>
                   </>
-                )}
-                {order.statusDto?.type === 1 && (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => toast('Reminder sent to seller')}
-                  >
-                    Remind seller
-                  </Button>
                 )}
                 {order.statusDto?.type === 2 && (
                   <Button size="sm" onClick={() => handleTake(order)}>
                     Confirm receipt
                   </Button>
                 )}
-                {order.statusDto?.type === 4 && (
+                {(order.statusDto?.type === 3 || order.statusDto?.type === 4) && (
                   <Button
                     variant="outline"
                     size="sm"

@@ -17,7 +17,6 @@ const COLUMNS = [
       { to: '/account', label: 'My account' },
       { to: '/order/list', label: 'Orders' },
       { to: '/account/favorites', label: 'Favorites' },
-      { to: '/account/wallet', label: 'Wallet' },
     ],
   },
   {

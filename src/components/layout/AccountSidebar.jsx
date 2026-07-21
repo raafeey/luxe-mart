@@ -2,7 +2,6 @@ import { NavLink } from 'react-router-dom'
 import {
   LayoutDashboard,
   Package,
-  Wallet,
   Heart,
   Footprints,
   MapPin,
@@ -13,7 +12,6 @@ import { cn } from '@/lib/cn'
 const ITEMS = [
   { to: '/account', label: 'Overview', Icon: LayoutDashboard, exact: true },
   { to: '/order/list', label: 'My orders', Icon: Package },
-  { to: '/account/wallet', label: 'Wallet', Icon: Wallet },
   { to: '/account/favorites', label: 'Favorites', Icon: Heart },
   { to: '/account/footprints', label: 'Recently viewed', Icon: Footprints },
   { to: '/account/addresses', label: 'Address book', Icon: MapPin },

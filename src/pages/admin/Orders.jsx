@@ -7,7 +7,7 @@ import { prettyPrice } from '@/lib/format'
 import Button from '@/components/ui/Button'
 
 const STATUS_MAP = {
-  0: { label: 'Unpaid', color: 'bg-amber-100 text-amber-700', icon: Clock },
+  0: { label: 'Pending', color: 'bg-amber-100 text-amber-700', icon: Clock },
   1: { label: 'Processing', color: 'bg-sky-100 text-sky-700', icon: Package },
   2: { label: 'Shipped', color: 'bg-violet-100 text-violet-700', icon: Truck },
   3: { label: 'Completed', color: 'bg-emerald-100 text-emerald-700', icon: CheckCircle },
@@ -61,7 +61,7 @@ export default function AdminOrders() {
     catch { toast.error('Delete failed') }
   }
 
-  const statuses = ['', '0', '1', '2', '3', '-1']
+  const statuses = ['', '1', '2', '3', '-1']
 
   return (
     <div className="space-y-6">
