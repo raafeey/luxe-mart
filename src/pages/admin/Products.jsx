@@ -9,7 +9,7 @@ import Button from '@/components/ui/Button'
 const INITIAL_FORM = {
   store_name: '', price: '', ot_price: '', discount: '0', stock: '999',
   cate_id: '0', image: '', images: '', slider_image: '',
-  store_info: '', keyword: '', unit_name: '件', sort: '0',
+  store_info: '', keyword: '', unit_name: 'pc', sort: '0',
   is_show: 1, is_hot: 0, is_new: 0, is_best: 0, is_benefit: 0,
   values: [],
 }
@@ -62,7 +62,7 @@ export default function AdminProducts() {
       slider_image: p.slider_image || '',
       store_info: p.store_info || '',
       keyword: p.keyword || '',
-      unit_name: p.unit_name || '件',
+      unit_name: p.unit_name || 'pc',
       sort: String(p.sort || '0'),
       is_show: p.is_show ?? 1,
       is_hot: p.is_hot ?? 0,

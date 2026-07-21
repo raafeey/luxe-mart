@@ -143,13 +143,13 @@ export default function AddressForm() {
 
               <div className="grid grid-cols-3 gap-3">
                 <Field label="Province">
-                  <FormInput placeholder="e.g. 辽宁省" {...register('province')} />
+                  <FormInput placeholder="e.g. California" {...register('province')} />
                 </Field>
                 <Field label="City">
-                  <FormInput placeholder="e.g. 大连市" {...register('city')} />
+                  <FormInput placeholder="e.g. Los Angeles" {...register('city')} />
                 </Field>
                 <Field label="District">
-                  <FormInput placeholder="e.g. 西岗区" {...register('district')} />
+                  <FormInput placeholder="e.g. Downtown" {...register('district')} />
                 </Field>
               </div>
 

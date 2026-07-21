@@ -87,7 +87,7 @@ export default function Search() {
             autoFocus
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            placeholder="Try 电视, headphones, jewelry…"
+            placeholder="Try headphones, jewelry, coffee…"
             className="w-full h-14 lg:h-16 pl-14 pr-40 rounded-full bg-white border border-ink-200 text-base lg:text-lg focus:border-brand-400 focus:ring-4 focus:ring-brand-100 outline-none shadow-soft transition"
           />
           {value && (

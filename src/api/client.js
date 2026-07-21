@@ -60,7 +60,7 @@ client.interceptors.response.use(
         return Promise.reject(new Error(res.msg || 'Server error'))
       }
 
-      if (res.msg && res.msg !== '非法访问') {
+      if (res.msg) {
         toast.error(res.msg)
       }
       return Promise.reject(new Error(res.msg || 'Request failed'))

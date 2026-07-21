@@ -61,7 +61,9 @@ const router = createBrowserRouter([
     ],
   },
   {
-    element: <AdminShell />,
+    // Router-level auth guard: unauthenticated users are redirected before the
+    // admin shell ever mounts. AdminShell then verifies the admin role (LM-19).
+    element: guard(<AdminShell />),
     children: [
       { path: '/admin', element: <AdminDashboard /> },
       { path: '/admin/products', element: <AdminProducts /> },
